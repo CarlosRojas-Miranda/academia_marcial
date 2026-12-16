@@ -1,0 +1,204 @@
+[
+  {
+    "model": "academia.disciplina",
+    "pk": 1,
+    "fields": {
+      "nombre": "Wushu Taolu",
+      "descripcion": "Formas tradicionales y modernas de wushu, con y sin armas."
+    }
+  },
+  {
+    "model": "academia.disciplina",
+    "pk": 2,
+    "fields": {
+      "nombre": "Tai Chi",
+      "descripcion": "Arte interno de movimientos lentos, equilibrio y respiración."
+    }
+  },
+  {
+    "model": "academia.disciplina",
+    "pk": 3,
+    "fields": {
+      "nombre": "Sanda",
+      "descripcion": "Combate deportivo chino: golpes, patadas y derribos."
+    }
+  },
+  {
+    "model": "academia.disciplina",
+    "pk": 4,
+    "fields": {
+      "nombre": "Preparación física",
+      "descripcion": "Fuerza, flexibilidad y acondicionamiento para artes marciales."
+    }
+  },
+  {
+    "model": "academia.clase",
+    "pk": 1,
+    "fields": {
+      "codigo": "CL-101",
+      "nombre": "Taolu básico",
+      "disciplina": 1,
+      "instructor": "Prof. Andrea",
+      "dia": "LU",
+      "hora_inicio": "18:30:00",
+      "cupos": 20,
+      "inscritos": 14,
+      "mensualidad": 15000,
+      "fecha_inicio": "2026-03-02",
+      "activa": true
+    }
+  },
+  {
+    "model": "academia.clase",
+    "pk": 2,
+    "fields": {
+      "codigo": "CL-102",
+      "nombre": "Taolu avanzado con armas",
+      "disciplina": 1,
+      "instructor": "Prof. Matías",
+      "dia": "MI",
+      "hora_inicio": "19:30:00",
+      "cupos": 12,
+      "inscritos": 12,
+      "mensualidad": 20000,
+      "fecha_inicio": "2026-03-04",
+      "activa": true
+    }
+  },
+  {
+    "model": "academia.clase",
+    "pk": 3,
+    "fields": {
+      "codigo": "CL-103",
+      "nombre": "Wushu infantil",
+      "disciplina": 1,
+      "instructor": "Prof. Andrea",
+      "dia": "SA",
+      "hora_inicio": "10:00:00",
+      "cupos": 15,
+      "inscritos": 9,
+      "mensualidad": 12000,
+      "fecha_inicio": "2026-03-07",
+      "activa": true
+    }
+  },
+  {
+    "model": "academia.clase",
+    "pk": 4,
+    "fields": {
+      "codigo": "CL-201",
+      "nombre": "Tai Chi Yang 24 formas",
+      "disciplina": 2,
+      "instructor": "Prof. Rosa",
+      "dia": "MA",
+      "hora_inicio": "09:00:00",
+      "cupos": 25,
+      "inscritos": 18,
+      "mensualidad": 14000,
+      "fecha_inicio": "2026-03-03",
+      "activa": true
+    }
+  },
+  {
+    "model": "academia.clase",
+    "pk": 5,
+    "fields": {
+      "codigo": "CL-202",
+      "nombre": "Tai Chi para adultos mayores",
+      "disciplina": 2,
+      "instructor": "Prof. Rosa",
+      "dia": "JU",
+      "hora_inicio": "11:00:00",
+      "cupos": 20,
+      "inscritos": 20,
+      "mensualidad": 10000,
+      "fecha_inicio": "2026-03-05",
+      "activa": true
+    }
+  },
+  {
+    "model": "academia.clase",
+    "pk": 6,
+    "fields": {
+      "codigo": "CL-203",
+      "nombre": "Chi Kung y respiración",
+      "disciplina": 2,
+      "instructor": "Prof. Hugo",
+      "dia": "VI",
+      "hora_inicio": "08:00:00",
+      "cupos": 15,
+      "inscritos": 4,
+      "mensualidad": 10000,
+      "fecha_inicio": "2026-04-10",
+      "activa": true
+    }
+  },
+  {
+    "model": "academia.clase",
+    "pk": 7,
+    "fields": {
+      "codigo": "CL-301",
+      "nombre": "Sanda iniciación",
+      "disciplina": 3,
+      "instructor": "Prof. Matías",
+      "dia": "MA",
+      "hora_inicio": "20:00:00",
+      "cupos": 16,
+      "inscritos": 15,
+      "mensualidad": 18000,
+      "fecha_inicio": "2026-03-03",
+      "activa": true
+    }
+  },
+  {
+    "model": "academia.clase",
+    "pk": 8,
+    "fields": {
+      "codigo": "CL-302",
+      "nombre": "Sanda competición",
+      "disciplina": 3,
+      "instructor": "Prof. Hugo",
+      "dia": "JU",
+      "hora_inicio": "20:30:00",
+      "cupos": 10,
+      "inscritos": 10,
+      "mensualidad": 22000,
+      "fecha_inicio": "2026-03-05",
+      "activa": true
+    }
+  },
+  {
+    "model": "academia.clase",
+    "pk": 9,
+    "fields": {
+      "codigo": "CL-401",
+      "nombre": "Acondicionamiento físico",
+      "disciplina": 4,
+      "instructor": "Prof. Camila",
+      "dia": "LU",
+      "hora_inicio": "07:30:00",
+      "cupos": 18,
+      "inscritos": 6,
+      "mensualidad": 12000,
+      "fecha_inicio": "2026-05-04",
+      "activa": true
+    }
+  },
+  {
+    "model": "academia.clase",
+    "pk": 10,
+    "fields": {
+      "codigo": "CL-402",
+      "nombre": "Flexibilidad y estiramiento",
+      "disciplina": 4,
+      "instructor": "Prof. Camila",
+      "dia": "SA",
+      "hora_inicio": "12:00:00",
+      "cupos": 20,
+      "inscritos": 0,
+      "mensualidad": 9000,
+      "fecha_inicio": "2026-08-01",
+      "activa": false
+    }
+  }
+]

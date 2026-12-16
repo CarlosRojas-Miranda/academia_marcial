@@ -1,0 +1,13 @@
+{% extends "academia/base.html" %}
+{% block titulo %}Eliminar clase{% endblock %}
+{% block contenido %}
+<section class="tarjeta tarjeta-chica">
+    <h1>Eliminar clase</h1>
+    <p>¿Seguro que quieres eliminar <strong>{{ clase.nombre }}</strong> (código {{ clase.codigo }}, {{ clase.inscritos }} inscritos)? Esta acción no se puede deshacer.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="boton boton-rojo">Sí, eliminar</button>
+        <a href="{% url 'lista' %}" class="boton boton-gris">No, volver</a>
+    </form>
+</section>
+{% endblock %}

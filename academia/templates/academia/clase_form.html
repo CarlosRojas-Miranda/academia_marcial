@@ -1,0 +1,13 @@
+{% extends "academia/base.html" %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+    <h1>{{ titulo }}</h1>
+    <form method="post" class="formulario">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="boton">Guardar</button>
+        <a href="{% url 'lista' %}" class="boton boton-gris">Cancelar</a>
+    </form>
+</section>
+{% endblock %}

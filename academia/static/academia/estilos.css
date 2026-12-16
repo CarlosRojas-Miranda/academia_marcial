@@ -1,0 +1,211 @@
+/* estilos.css · Academia Marcial
+   Diseño hecho con apoyo de IA (Claude) y revisado a mano. Ver README, «Uso de IA».
+   Paleta: negro tinta, rojo laca y papel arroz. Sin librerías externas: funciona sin internet. */
+
+:root {
+    --tinta: #1c1917;
+    --tinta-2: #292524;
+    --rojo: #b91c1c;
+    --rojo-oscuro: #7f1d1d;
+    --oro: #ca8a04;
+    --papel: #faf7f2;
+    --linea: #e7e0d6;
+    --gris: #78716c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--papel);
+    color: var(--tinta);
+}
+
+a { color: var(--rojo); }
+
+/* ---------- Barra superior (base.html) ---------- */
+.barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 28px;
+    background: var(--tinta);
+    border-bottom: 4px solid var(--rojo);
+    color: #fff;
+}
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    margin-right: auto;
+}
+.sello {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    background: var(--rojo);
+    font-size: 20px;
+}
+.menu { display: flex; flex-wrap: wrap; gap: 8px; }
+.menu a {
+    padding: 8px 14px;
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+    background: var(--tinta-2);
+}
+.menu a:hover { background: #44403c; }
+/* Botón destacado hacia el administrador de Django */
+.menu a.boton-admin { background: var(--oro); color: var(--tinta); font-weight: 700; }
+.menu a.boton-admin:hover { background: #eab308; }
+
+.usuario { display: flex; align-items: center; gap: 10px; }
+.usuario form { margin: 0; }
+.nombre-usuario { color: #86efac; font-size: 14px; }
+.enlace-claro { color: #fff; }
+.boton-salir {
+    padding: 7px 12px;
+    border: 1px solid #a8a29e;
+    border-radius: 6px;
+    background: transparent;
+    color: #fff;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.boton-salir:hover { border-color: #fff; }
+
+/* ---------- Contenido ---------- */
+.contenido { max-width: 1120px; margin: 28px auto; padding: 0 20px; }
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+h1 { margin: 0 0 6px; font-size: 26px; }
+.ayuda { color: var(--gris); font-size: 14px; margin-top: 0; }
+
+.tarjeta {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 26px 30px;
+    background: #fff;
+    border-top: 4px solid var(--rojo);
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(28, 25, 23, 0.08);
+}
+.tarjeta-chica { max-width: 440px; }
+
+/* Avisos: historial de la sesión y visitante */
+.aviso {
+    margin: 16px 0;
+    padding: 10px 14px;
+    border-left: 4px solid #15803d;
+    border-radius: 6px;
+    background: #f0fdf4;
+}
+.aviso ul { margin: 6px 0 0; padding-left: 20px; }
+.aviso small { color: var(--gris); }
+.aviso-info { border-left-color: var(--oro); background: #fefce8; }
+
+/* ---------- Resumen ---------- */
+.resumen { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.dato {
+    flex: 1;
+    min-width: 160px;
+    padding: 14px 16px;
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid var(--linea);
+    color: var(--gris);
+}
+.dato span { display: block; font-size: 28px; font-weight: 700; color: var(--tinta); }
+.dato.alerta span { color: var(--rojo); }
+
+/* ---------- Búsqueda y filtro ---------- */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.filtros input, .filtros select {
+    padding: 9px 10px;
+    border: 1px solid #d6d3d1;
+    border-radius: 6px;
+    font-size: 15px;
+    background: #fff;
+}
+.filtros input { flex: 1; min-width: 200px; }
+
+/* ---------- Tabla ---------- */
+.tabla-contenedor { overflow-x: auto; }
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--linea);
+}
+.tabla th { background: var(--tinta); color: #fff; text-align: left; font-weight: 600; }
+.tabla th, .tabla td { padding: 10px 12px; border-bottom: 1px solid var(--linea); white-space: nowrap; }
+.tabla tbody tr:hover { background: #fdf6ec; }
+.acciones a { margin-right: 10px; }
+.acciones a.peligro { color: var(--rojo); }
+
+.etiqueta { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.etiqueta.roja { background: #fee2e2; color: var(--rojo-oscuro); }
+.etiqueta.verde { background: #dcfce7; color: #15803d; }
+.etiqueta.gris { background: #e7e5e4; color: #57534e; }
+
+/* ---------- Formularios ({{ form.as_p }}) ---------- */
+.formulario p { margin: 0 0 14px; }
+.formulario label { display: block; margin-bottom: 4px; font-weight: 600; }
+.formulario input[type="text"],
+.formulario input[type="password"],
+.formulario input[type="number"],
+.formulario input[type="date"],
+.formulario input[type="time"],
+.formulario select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #d6d3d1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+.formulario input:focus, .formulario select:focus { outline: 2px solid var(--rojo); border-color: transparent; }
+.formulario input[type="checkbox"] { transform: scale(1.2); }
+.formulario .helptext, .formulario ul { color: var(--gris); font-size: 13px; }
+.errorlist { color: var(--rojo); font-size: 13px; padding-left: 18px; }
+
+/* ---------- Botones ---------- */
+.boton {
+    display: inline-block;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background: var(--rojo);
+    color: #fff;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.boton:hover { background: var(--rojo-oscuro); }
+.boton-gris { background: var(--gris); }
+.boton-gris:hover { background: #57534e; }
+.boton-rojo { background: #991b1b; }
+
+.pie { text-align: center; color: var(--gris); font-size: 13px; padding: 24px; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 700px) {
+    .barra { padding: 12px 16px; }
+    .marca { width: 100%; }
+    .contenido { margin-top: 18px; }
+}

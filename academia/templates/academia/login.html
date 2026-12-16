@@ -1,0 +1,14 @@
+{% extends "academia/base.html" %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block contenido %}
+<section class="tarjeta tarjeta-chica">
+    <h1>Iniciar sesión</h1>
+    <p class="ayuda">Ingresa para administrar las clases de la academia.</p>
+    <form method="post" class="formulario">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="boton">Entrar</button>
+    </form>
+    <p class="ayuda">¿No tienes cuenta? <a href="{% url 'registro' %}">Crear cuenta</a></p>
+</section>
+{% endblock %}

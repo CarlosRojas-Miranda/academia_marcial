@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Academia Marcial{% endblock %} · Academia Marcial</title>
+    <link rel="stylesheet" href="{% static 'academia/estilos.css' %}">
+</head>
+<body>
+    <header class="barra">
+        <a href="{% url 'lista' %}" class="marca"><span class="sello">武</span> Academia Marcial</a>
+        <nav class="menu">
+            <a href="{% url 'lista' %}">Clases</a>
+            {% if user.is_authenticated %}
+            <a href="{% url 'crear' %}">Nueva clase</a>
+            <a href="/admin/" class="boton-admin">Ir al administrador</a>
+            {% endif %}
+        </nav>
+        <div class="usuario">
+            {% if user.is_authenticated %}
+            <span class="nombre-usuario">● {{ user.username }}</span>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="boton-salir">Cerrar sesión</button>
+            </form>
+            {% else %}
+            <a href="{% url 'login' %}" class="enlace-claro">Iniciar sesión</a>
+            <a href="{% url 'registro' %}" class="boton-salir">Crear cuenta</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="contenido">
+        {% block contenido %}{% endblock %}
+    </main>
+
+    <footer class="pie">
+        Academia Marcial · Programación Back-End · INACAP
+    </footer>
+</body>
+</html>

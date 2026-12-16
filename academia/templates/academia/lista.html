@@ -1,0 +1,92 @@
+{% extends "academia/base.html" %}
+{% block titulo %}Clases{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+    <div>
+        <h1>Clases de la academia</h1>
+        <p class="ayuda">Horarios, cupos e instructores de cada disciplina.</p>
+    </div>
+    {% if user.is_authenticated %}
+    <a href="{% url 'crear' %}" class="boton">+ Nueva clase</a>
+    {% endif %}
+</div>
+
+{% if historial %}
+<div class="aviso">
+    <strong>Tus últimos cambios</strong> <small>(guardados en tu sesión)</small>
+    <ul>
+        {% for cambio in historial %}<li>{{ cambio }}</li>{% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+{% if not user.is_authenticated %}
+<p class="aviso aviso-info">Estás viendo las clases como visitante. <a href="{% url 'login' %}">Inicia sesión</a> para crear, editar o eliminar.</p>
+{% endif %}
+
+<div class="resumen">
+    <div class="dato"><span>{{ total_clases }}</span>clases</div>
+    <div class="dato"><span>{{ total_cupos_libres }}</span>cupos libres</div>
+    <div class="dato alerta"><span>{{ clases_llenas }}</span>clases llenas</div>
+</div>
+
+<form method="get" class="filtros">
+    <input type="text" name="q" value="{{ buscar }}" placeholder="Buscar por clase o instructor">
+    <select name="disciplina">
+        <option value="">Todas las disciplinas</option>
+        {% for d in disciplinas %}
+        <option value="{{ d.id }}" {% if disciplina_id == d.id|stringformat:"s" %}selected{% endif %}>{{ d.nombre }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="boton">Filtrar</button>
+    {% if buscar or disciplina_id %}<a href="{% url 'lista' %}" class="boton boton-gris">Limpiar</a>{% endif %}
+</form>
+
+<div class="tabla-contenedor">
+<table class="tabla">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Clase</th>
+            <th>Disciplina</th>
+            <th>Instructor</th>
+            <th>Horario</th>
+            <th>Cupos</th>
+            <th>Mensualidad</th>
+            <th>Estado</th>
+            {% if user.is_authenticated %}<th>Acciones</th>{% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for clase in clases %}
+        <tr>
+            <td>{{ clase.codigo }}</td>
+            <td>{{ clase.nombre }}</td>
+            <td>{{ clase.disciplina }}</td>
+            <td>{{ clase.instructor }}</td>
+            <td>{{ clase.get_dia_display }} {{ clase.hora_inicio|time:"H:i" }}</td>
+            <td>
+                {{ clase.inscritos }}/{{ clase.cupos }}
+                {% if clase.esta_llena %}<span class="etiqueta roja">llena</span>{% endif %}
+            </td>
+            <td>${{ clase.mensualidad }}</td>
+            <td>
+                {% if clase.activa %}<span class="etiqueta verde">activa</span>
+                {% else %}<span class="etiqueta gris">inactiva</span>{% endif %}
+            </td>
+            {% if user.is_authenticated %}
+            <td class="acciones">
+                <a href="{% url 'editar' clase.id %}">Editar</a>
+                <a href="{% url 'eliminar' clase.id %}" class="peligro">Eliminar</a>
+            </td>
+            {% endif %}
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="9">No hay clases que coincidan con la búsqueda.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}
